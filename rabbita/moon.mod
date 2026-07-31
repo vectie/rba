@@ -1,6 +1,6 @@
 name = "moonbit-community/rabbita"
 
-version = "0.12.4"
+version = "0.12.5"
 
 readme = "README.md"
 
@@ -13,7 +13,7 @@ keywords = [ "functional", "html", "UI", "web", "TEA" ]
 description = "functional Web UI framework for MoonBit"
 
 import {
-  "vectie/moonlib@0.1.4",
+  "vectie/moonlib@0.1.19",
 }
 
 preferred_target = "js"
