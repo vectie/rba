@@ -125,9 +125,15 @@ fn INode::relocate(
       parent.insert_before(e.as_node(), before)
     Frag(_, s, e) | Slot(_, s, e) => {
       {
-        guard s.get_parent_node().to_option() is Some(a)
-        guard e.get_parent_node().to_option() is Some(b)
-        guard a.is_same_node(b)
+        guard s.get_parent_node().to_option() is Some(a) else {
+          abort("fragment start node has no parent")
+        }
+        guard e.get_parent_node().to_option() is Some(b) else {
+          abort("fragment end node has no parent")
+        }
+        guard a.is_same_node(b) else {
+          abort("fragment boundary nodes have different parents")
+        }
       }
       let s = s.as_node()
       let e = e.as_node()
@@ -402,7 +408,9 @@ fn diff_node(
         nullable(e.as_node()),
         parent_inst,
       )
-      guard childs is Array(childs)
+      guard childs is Array(childs) else {
+        abort("fragment diff returned keyed children")
+      }
       Frag(childs, s, e)
     }
     (Slot(inst, _s, _e), Slot(c2)) =>

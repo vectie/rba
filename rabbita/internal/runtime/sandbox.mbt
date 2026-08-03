@@ -137,7 +137,7 @@ pub fn Sandbox::flush(self : Self) -> Unit {
           let vnode = inst.cell.view()
           // The parent cell helps child cells initialize their inodes during vdom diff,
           // so initially child cells are not in the dirty set
-          guard inst.inode is Some(inode)
+          guard inst.inode is Some(inode) else { continue }
           let end = inode.end()
           let parent = end.get_parent_node().unwrap()
           let next_sibling = end.get_next_sibling()
