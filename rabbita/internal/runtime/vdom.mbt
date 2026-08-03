@@ -43,8 +43,8 @@ fn Instance::new(cell : &IsCell) -> Self {
     cell,
     inode: None,
     link: { val: None },
-    old_childs: {},
-    new_childs: {},
+    old_childs: Map([]),
+    new_childs: Map([]),
     id: InstId::new(@key.key),
   }
 }
@@ -238,7 +238,7 @@ fn VNode::insert(
           Array(xs) =>
             Array(xs.map(x => x.insert(sandbox, parent_inst, n, null())))
           Map(mp) => {
-            let imp = {}
+            let imp : Map[String, INode] = Map([])
             for k, v in mp {
               imp[k] = v.insert(sandbox, parent_inst, n, null())
             }
@@ -320,12 +320,12 @@ pub fn Props::new(
   styles : Map[String, String],
   handlers : Map[String, (Event, &Scheduler) -> Unit],
 ) -> Props {
-  { slots: {}, handlers, attrs, styles, props }
+  { slots: Map([]), handlers, attrs, styles, props }
 }
 
 ///|
 fn[K : Eq + Hash, V] copy_map(src : Map[K, V]) -> Map[K, V] {
-  let dst = {}
+  let dst : Map[K, V] = Map([])
   for k, v in src {
     dst[k] = v
   }

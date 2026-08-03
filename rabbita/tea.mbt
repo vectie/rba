@@ -32,7 +32,7 @@ impl[Model, Msg] @runtime.IsCell for TypedCell[Model, Msg] with fn init(
   if self.subscriptions is Some(subscriptions) {
     let subs = subscriptions(self.emit, self.model.val).to_map(
       @key.key,
-      filter_global=!self.flags().is_root,
+      filter_global=!self.flags.is_root,
     )
     for key, sub in subs {
       let (payload, loader) = sub
@@ -49,7 +49,7 @@ fn diff_subs(
   new_subs : Map[String, (Error, @sub.SubLoader)],
   scheduler : &@cmd.Scheduler,
 ) -> Map[String, @sub.RunningSub] {
-  let sub_map = {}
+  let sub_map : Map[String, @sub.RunningSub] = Map([])
   for key, sub in old_subs {
     if !new_subs.contains(key) {
       (sub.unload)(scheduler)
@@ -76,7 +76,7 @@ impl[Model, Msg] @runtime.IsCell for TypedCell[Model, Msg] with fn step(
     if self.subscriptions is Some(subscriptions) {
       let new_subs = subscriptions(self.emit, model).to_map(
         @key.key,
-        filter_global=!self.flags().is_root,
+        filter_global=!self.flags.is_root,
       )
       let old_subs = self.sub_map
       self.sub_map = diff_subs(old_subs, new_subs, scheduler)
@@ -183,7 +183,7 @@ pub fn[Model, Msg] cell(
     model,
     flags,
     subscriptions,
-    sub_map: {},
+    sub_map: Map([]),
   })
 }
 
@@ -265,7 +265,7 @@ pub fn[Model, Msg] cell_with_emit(
       model,
       flags,
       subscriptions,
-      sub_map: {},
+      sub_map: Map([]),
     }),
   )
 }
@@ -293,7 +293,7 @@ pub fn[Model, Msg] cell_with_dispatch(
       model,
       flags,
       subscriptions,
-      sub_map: {},
+      sub_map: Map([]),
     }),
   )
 }
@@ -390,7 +390,7 @@ pub fn[Model, Msg] simple_cell_with_emit(
       model,
       flags,
       subscriptions,
-      sub_map: {},
+      sub_map: Map([]),
     }),
   )
 }
@@ -418,7 +418,7 @@ pub fn[Model, Msg] simple_cell_with_dispatch(
       model,
       flags,
       subscriptions,
-      sub_map: {},
+      sub_map: Map([]),
     }),
   )
 }

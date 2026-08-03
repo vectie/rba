@@ -9,7 +9,7 @@ struct Attrs(Props)
 
 ///|
 pub fn Attrs::build() -> Attrs {
-  Attrs(Props::new({}, {}, {}, {}))
+  Attrs(Props::new(Map([]), Map([]), Map([]), Map([])))
 }
 
 ///|
