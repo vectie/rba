@@ -21,6 +21,4 @@ warnings = "-unused_package-alert_unstable"
 
 supported_targets = "js+native"
 
-options(
-  formatter: { "ignore": [ "README.mbt.md" ] },
-)
+formatter(ignore: [ "README.mbt.md" ])

@@ -26,7 +26,6 @@ warnings = "-text_segment_excceed"
 //   rule: "embed-templates",
 // )
 
-options(
-  "is-main": true,
-  formatter: { "ignore": [ "templates_bundle.mbt" ] },
-)
+pkgtype(kind: "executable")
+
+formatter(ignore: [ "templates_bundle.mbt" ])

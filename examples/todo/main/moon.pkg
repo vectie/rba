@@ -6,7 +6,6 @@ import {
 
 supported_targets = "js"
 
-options(
-  "is-main": true,
-  formatter: { "ignore": [ "main.mbt" ] },
-)
+pkgtype(kind: "executable")
+
+formatter(ignore: [ "main.mbt" ])
