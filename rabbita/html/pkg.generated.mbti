@@ -553,4 +553,3 @@ pub impl IsChildren for @runtime.Children[@runtime.VNode]
 pub impl IsChildren for Array[Html]
 pub impl IsChildren for Map[String, Html]
 pub impl IsChildren for @list.List[Html]
-

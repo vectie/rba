@@ -15,4 +15,3 @@ type Todo derive(Eq)
 // Type aliases
 
 // Traits
-

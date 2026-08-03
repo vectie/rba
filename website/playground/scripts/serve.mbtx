@@ -1,9 +1,9 @@
 ///|
 import {
-  "moonbitlang/async@0.18.1",
-  "moonbitlang/async@0.18.1/fs",
-  "moonbitlang/async@0.18.1/http",
-  "moonbitlang/async@0.18.1/socket",
+  "moonbitlang/async@0.20.3",
+  "moonbitlang/async@0.20.3/fs",
+  "moonbitlang/async@0.20.3/http",
+  "moonbitlang/async@0.20.3/socket",
   "moonbitlang/core/env",
 }
 

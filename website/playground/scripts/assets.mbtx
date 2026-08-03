@@ -1,8 +1,8 @@
 ///|
 import {
-  "moonbitlang/async@0.18.1",
-  "moonbitlang/async@0.18.1/fs",
-  "moonbitlang/async@0.18.1/process",
+  "moonbitlang/async@0.20.3",
+  "moonbitlang/async@0.20.3/fs",
+  "moonbitlang/async@0.20.3/process",
   "moonbitlang/core/env",
   "moonbitlang/core/json",
 }

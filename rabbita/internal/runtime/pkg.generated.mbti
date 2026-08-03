@@ -70,4 +70,3 @@ pub(open) trait IsCell {
   fn view(Self) -> VNode
   fn flags(Self) -> Flags
 }
-

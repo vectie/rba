@@ -20,4 +20,3 @@ pub fn Highlighter::code_to_html(Self, String, lang~ : String, theme~ : String) 
 // Type aliases
 
 // Traits
-

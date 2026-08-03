@@ -51,7 +51,7 @@ pub fn VirtualFileSystem::mount(
         panic()
       }
       None => {
-        let children = {}
+        let children = Map([])
         entries[name] = DirectoryContent(children)
         children
       }
