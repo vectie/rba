@@ -72,7 +72,10 @@ jobs:
       - name: Fetch moonc worker asset
         run: |
           mkdir -p /tmp/moonc-worker
-          npm install --prefix /tmp/moonc-worker --no-save --omit=dev @moonbit/moonc-worker@latest
+          # Newer releases changed the package from a Web Worker entrypoint to
+          # moonc-web.cjs. The playground RPC contract still requires the last
+          # published moonc-worker.js artifact.
+          npm install --prefix /tmp/moonc-worker --no-save --omit=dev @moonbit/moonc-worker@0.1.202606094
 
       - name: Build playground
         working-directory: website/playground
