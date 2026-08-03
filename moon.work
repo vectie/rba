@@ -13,4 +13,3 @@ members = [
   "./rabbita",
   "./utils/shiki",
 ]
-preferred_target = "js"
