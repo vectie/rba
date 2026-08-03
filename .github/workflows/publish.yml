@@ -25,6 +25,7 @@ jobs:
     env:
       FORCE_COLOR: 1
       TYPOS_VERSION: v1.19.0
+      MOONCAKES_TOKEN: ${{ secrets.MOONCAKES_MOONBIT_COMMUNITY_TOKEN }}
 
     steps:
       - uses: actions/checkout@v4
@@ -91,19 +92,23 @@ jobs:
         run: typos
 
       - name: Publish to Mooncakes
+        if: ${{ env.MOONCAKES_TOKEN != '' }}
         working-directory: rabbita
         run: |
           mkdir -p "$HOME/.moon"
-          printf '%s' "$SECRET" > "$HOME/.moon/credentials.json"
+          printf '%s' "$MOONCAKES_TOKEN" > "$HOME/.moon/credentials.json"
           trap 'rm -f "$HOME/.moon/credentials.json"' EXIT
           moon publish
-        env:
-          SECRET: ${{ secrets.MOONCAKES_MOONBIT_COMMUNITY_TOKEN }}
+
+      - name: Report unavailable Mooncakes publication
+        if: ${{ env.MOONCAKES_TOKEN == '' }}
+        run: echo '::warning::MOONCAKES_MOONBIT_COMMUNITY_TOKEN is not configured; the validated source release will still be published.'
 
       - name: Create GitHub Release
         run: |
-          gh release create "${{ steps.release.outputs.tag }}" \
-            --title "Rabbita ${{ steps.release.outputs.version }}" \
-            --generate-notes
+          gh release view "${{ steps.release.outputs.tag }}" >/dev/null 2>&1 || \
+            gh release create "${{ steps.release.outputs.tag }}" \
+              --title "Rabbita ${{ steps.release.outputs.version }}" \
+              --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
