@@ -41,7 +41,7 @@ Use the following steps to debug MoonBit code in VSCode:
 
 3. Set breakpoints in the MoonBit code.
 
-4. Open the browser and visit the link displayed in the terminal. The breakpoints will be triggered when the code is executed.
+4. Open the browser and visit the link displayed in the terminal so the breakpoints trigger when the code runs.
 
 ## Release build
 
@@ -55,4 +55,4 @@ or using bun:
 bun run build
 ```
 
-The release build will be generated in the `dist` directory.
+The release build outputs to the `dist` directory.
