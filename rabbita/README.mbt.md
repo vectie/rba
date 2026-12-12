@@ -1,5 +1,7 @@
 # Rabbita
 
+[中文文档](README_CN.md) | [Product Contract](docs/PRODUCT_CONTRACT.md)
+
 A declarative, functional web UI framework inspired by The Elm Architecture.
 
 This project was previously named `Rabbit-TEA` and is now renamed to `rabbita` .
